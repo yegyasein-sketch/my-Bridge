@@ -10,6 +10,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -19,9 +22,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Install Android tools
-        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
